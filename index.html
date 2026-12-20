@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>AIM95 — UP Board Study Planner</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--blue:#2455b8;--ink:#172b50;--muted:#64748b;--line:#e5eaf2;--bg:#f6f8fc;--green:#16834a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif}
+header{background:#fff;padding:22px 18px 18px;border-bottom:1px solid var(--line)}
+.wrap{max-width:760px;margin:auto}.brand{display:flex;align-items:center;gap:12px}.logo{width:52px;height:52px;border-radius:16px;background:#edf3ff;color:var(--blue);display:grid;place-items:center;font-weight:900;font-size:20px}
+h1{font-size:25px;margin:0}header p{margin:4px 0 0;color:var(--muted);font-size:13px}
+main{max-width:760px;margin:16px auto;padding:0 14px 32px}
+.hero{background:#fff;border:1px solid var(--line);border-radius:18px;padding:17px;margin-bottom:14px}
+.target{display:inline-block;background:#e9f7ef;color:#167343;border-radius:20px;padding:5px 10px;font-size:12px;font-weight:700}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}.stat{background:#f3f6fc;padding:12px;border-radius:12px}.stat strong{display:block;font-size:21px;color:var(--blue)}.stat span{font-size:12px;color:var(--muted)}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:14px 0}
+nav button,.btn{border:1px solid var(--line);background:#fff;border-radius:11px;padding:10px 5px;color:var(--ink);font-weight:650;cursor:pointer}
+nav button.active,.btn.primary{background:var(--blue);color:white;border-color:var(--blue)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:0}
+.task{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}
+.task input{width:19px;height:19px;accent-color:var(--green);margin-top:2px}.task small{display:block;color:var(--muted);margin-top:3px}
+.progress{height:9px;background:#edf0f5;border-radius:9px;overflow:hidden;margin:10px 0}.progress i{display:block;height:100%;background:var(--green);width:0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.tag{font-size:12px;background:#eef3ff;color:var(--blue);padding:5px 8px;border-radius:20px}
+input[type=text],textarea,select{width:100%;padding:11px;border:1px solid #d9e0eb;border-radius:10px;font:inherit;background:white;color:var(--ink);margin:6px 0 12px}
+textarea{min-height:115px;resize:vertical}.muted{color:var(--muted);font-size:13px;line-height:1.5}.hidden{display:none}
+.roadmap-item{border-left:3px solid #cbd8f4;padding:2px 0 14px 14px;margin-left:5px}.roadmap-item b{display:block;margin-bottom:4px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:14px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="brand"><div class="logo">A95</div><div><h1>AIM95</h1><p>UP Board 2028 • Hindi Medium • Study Planner</p></div></div>
+</div></header>
+<main>
+ <section class="hero">
+  <span class="target">TARGET: 95–98%</span>
+  <div class="stats">
+   <div class="stat"><strong>4 घंटे</strong><span>रोज़ का लक्ष्य</span></div>
+   <div class="stat"><strong id="todayDate">आज</strong><span>तारीख</span></div>
+  </div>
+  <p class="muted">कक्षा 9 की पढ़ाई मजबूत रखते हुए कक्षा 10 की तैयारी की नींव बनाओ। बोर्ड का आधिकारिक सिलेबस और परीक्षा कार्यक्रम जारी होने पर योजना अपडेट करना।</p>
+ </section>
+ <nav>
+  <button class="active" data-tab="today">आज</button><button data-tab="routine">टाइमटेबल</button><button data-tab="roadmap">रोडमैप</button><button data-tab="notes">नोट्स</button>
+ </nav>
+ <section id="today" class="panel">
+  <div class="row"><h2>आज के टास्क</h2><span class="tag" id="count">0/5 पूरे</span></div>
+  <div class="progress"><i id="bar"></i></div>
+  <div id="tasks"></div>
+  <p class="muted">टास्क टिक करने पर प्रगति इसी डिवाइस में सेव होगी।</p>
+ </section>
+ <section id="routine" class="panel hidden">
+  <h2>दैनिक टाइमटेबल</h2>
+  <div id="routineList"></div>
+  <p class="muted">समय अपने स्कूल और घर की दिनचर्या के अनुसार बदल सकते हो। रोज़ के 4 घंटे से अधिक दबाव न बनाओ; बीच में आराम भी जरूरी है।</p>
+ </section>
+ <section id="roadmap" class="panel hidden">
+  <h2>बोर्ड तक तैयारी का रोडमैप</h2>
+  <div class="roadmap-item"><b>दिसंबर 2026 – मार्च 2027</b><span class="muted">कक्षा 9 के विषय मजबूत करो और कक्षा 10 के मूल कॉन्सेप्ट से परिचित हो।</span></div>
+  <div class="roadmap-item"><b>अप्रैल – जून 2027</b><span class="muted">नए शैक्षणिक सत्र की कक्षा 10 की किताबों के अनुसार अध्याय शुरू करो।</span></div>
+  <div class="roadmap-item"><b>जुलाई – अक्टूबर 2027</b><span class="muted">नियमित अभ्यास, नोट्स, अध्यायवार प्रश्न और साप्ताहिक टेस्ट।</span></div>
+  <div class="roadmap-item"><b>नवंबर – दिसंबर 2027</b><span class="muted">सिलेबस की स्थिति जाँचो, कमजोर अध्याय सुधारो और रिवीजन करो।</span></div>
+  <div class="roadmap-item"><b>जनवरी – बोर्ड परीक्षा 2028</b><span class="muted">आधिकारिक मॉडल पेपर, समयबद्ध अभ्यास और विषयवार अंतिम रिवीजन।</span></div>
+  <p class="muted">यह एक प्रारंभिक योजना है, आधिकारिक UPMSP परीक्षा तिथि या सिलेबस की पुष्टि नहीं।</p>
+ </section>
+ <section id="notes" class="panel hidden">
+  <h2>मेरी पढ़ाई की डायरी</h2>
+  <label class="muted" for="subject">विषय</label>
+  <select id="subject"><option>गणित</option><option>विज्ञान</option><option>सामाजिक विज्ञान</option><option>हिंदी</option><option>अंग्रेज़ी</option></select>
+  <label class="muted" for="noteText">आज क्या सीखा / क्या दोहराना है?</label>
+  <textarea id="noteText" placeholder="अपने नोट्स यहाँ लिखो..."></textarea>
+  <button class="btn primary" id="saveNote">नोट सेव करें</button>
+  <p class="muted" id="saveStatus" aria-live="polite"></p>
+ </section>
+ <footer>AIM95 • मेहनत + नियमित अभ्यास + आराम • तुम्हारी प्रगति तुम्हारे डिवाइस पर सेव रहती है।</footer>
+</main>
+<script>
+const tasks=[
+ ["सुबह 6:00–7:00","गणित","अवधारणा समझो और सवाल हल करो"],
+ ["शाम 4:00–5:00","विज्ञान","कॉन्सेप्ट, उदाहरण और नोट्स"],
+ ["शाम 5:15–6:00","सामाजिक विज्ञान","पाठ पढ़ो और मुख्य बिंदु लिखो"],
+ ["शाम 6:00–6:35","हिंदी","व्याकरण / साहित्य अभ्यास"],
+ ["शाम 6:35–7:00","अंग्रेज़ी","Grammar और vocabulary"]
+];
+const todayKey=new Date().toISOString().slice(0,10);
+document.getElementById('todayDate').textContent=new Date().toLocaleDateString('hi-IN',{day:'numeric',month:'short',year:'numeric'});
+let checked=JSON.parse(localStorage.getItem('aim95-'+todayKey)||'[]');
+function renderTasks(){
+ const host=document.getElementById('tasks');host.innerHTML='';
+ tasks.forEach((t,i)=>{
+  const label=document.createElement('label');label.className='task';
+  const cb=document.createElement('input');cb.type='checkbox';cb.checked=checked.includes(i);
+  cb.addEventListener('change',()=>{checked=cb.checked?[...checked,i]:checked.filter(x=>x!==i);localStorage.setItem('aim95-'+todayKey,JSON.stringify(checked));renderTasks();});
+  const div=document.createElement('div');div.innerHTML='<h3></h3><small></small><small></small>';div.children[0].textContent=t[1];div.children[1].textContent=t[0];div.children[2].textContent=t[2];
+  label.append(cb,div);host.append(label);
+ });
+ document.getElementById('count').textContent=checked.length+'/'+tasks.length+' पूरे';
+ document.getElementById('bar').style.width=(checked.length/tasks.length*100)+'%';
+}
+renderTasks();
+const routine=document.getElementById('routineList');
+tasks.forEach(t=>{const d=document.createElement('div');d.className='task';const x=document.createElement('div');x.innerHTML='<h3></h3><small></small>';x.children[0].textContent=t[1];x.children[1].textContent=t[0]+' • '+t[2];d.append(x);routine.append(d)});
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));
+ ['today','routine','roadmap','notes'].forEach(id=>document.getElementById(id).classList.toggle('hidden',id!==b.dataset.tab));
+}));
+const noteKey='aim95-notes';const saved=JSON.parse(localStorage.getItem(noteKey)||'{}');
+document.getElementById('subject').addEventListener('change',loadNote);
+function loadNote(){document.getElementById('noteText').value=saved[document.getElementById('subject').value]||''}
+loadNote();
+document.getElementById('saveNote').addEventListener('click',()=>{
+ saved[document.getElementById('subject').value]=document.getElementById('noteText').value;
+ localStorage.setItem(noteKey,JSON.stringify(saved));document.getElementById('saveStatus').textContent='नोट सेव हो गया।';
+});
+if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
