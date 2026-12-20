@@ -1,0 +1,9 @@
+{
+  "name": "AIM95 — UP Board Study Planner",
+  "short_name": "AIM95",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f6f8fc",
+  "theme_color": "#ffffff",
+  "description": "Hindi medium UP Board study planner"
+}
